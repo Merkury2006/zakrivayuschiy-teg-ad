@@ -1,1 +1,91 @@
-/* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+/* Переменные проекта и их изменение в зависимости от ширины и высоты экрана. */
+
+:root {
+  --accent-font: "PressStart2P", monospace;
+  --main-font: "Inter", sans-serif;
+
+  --card-text-weight: 400;
+  --card-title-weight: 785;
+  --card-font-size: 18px;
+  --card-line-height: 21px;
+  --accent-font-size: 14px;
+
+  --header-width: clamp(
+    375px,
+    calc(375px + (700 - 375) * (100vw - 375px) / (1440 - 375)),
+    700px
+  );
+  --card-width: clamp(
+    375px,
+    calc(375px + (700 - 375) * (100vw - 375px) / (1440 - 375)),
+    700px
+  );
+  --header-padding-inline: clamp(
+    14px,
+    calc(14px + 106.5 * (100vw - 375px) / 1065),
+    120.5px
+  );
+  --header-padding-block: clamp(
+    120px,
+    calc(120px + 8 * (100vh - 667px) / 293),
+    128px
+  );
+  --header-title-size: clamp(
+    49px,
+    calc(49px + 16 * (100vw - 375px) / 1065),
+    65px
+  );
+  --header-subtitle-size: clamp(
+    14px,
+    calc(14px + 9 * (100vw - 375px) / 1065),
+    23px
+  );
+
+  --header-gap: 20px;
+  --page-spacing: 100px;
+  --main-gap: 50px;
+  --card-padding: 25px;
+  --card-text-gap: 25px;
+  --card-buttons-gap: 12px;
+
+  --main-color: #000;
+  --background-color: #fff;
+  --contour-color: #000;
+  --animation-fill-color: red;
+  --label-stroke-color: #fff;
+  --button-text-color: #fff;
+  --border: 2px solid var(--main-color);
+
+  --button-fill-transition: 0.5s ease-in-out;
+  --button-focus-transition: 0.3s ease;
+  --heart-contour-transition: 0.1s linear;
+  --heart-body-transition: 0.3s linear;
+
+  --background-image:
+    repeating-linear-gradient(
+      to right,
+      #d3d3d3 0 2px,
+      transparent 2px 4px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      #d3d3d3 0 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      #e7e7e7 0.01%,
+      #1a1a1a
+    );
+}
+
+@media (width <= 375px) {
+  :root {
+    --header-width: 100%;
+    --card-width: 100%;
+    --header-title-size: clamp(
+      40px,
+      calc(49px - (375px - 100vw) * 0.15),
+      49px
+    );
+  }
+}
